@@ -1,0 +1,11 @@
+device: "cuda:0"
+data_path: "./dataset/Material_data_postprocess1_out_correct_val.pkl"
+ckpt_path: "/workspace/MatterChat_code_completed/checkpoints/matterchat_stage2_mace/mace_omat_mistral/stage2-epochepoch=24.ckpt"
+encoder_type: "mace"
+
+llm_model_path: "./model_weight/Mistral-7B-Instruct-v0.3"
+llm_type: "mistral"
+num_query_token: 32
+max_txt_len: 512
+max_output_txt_len: 1024
+

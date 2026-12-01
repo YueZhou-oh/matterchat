@@ -1,0 +1,59 @@
+# MatterChat(MACE) Stage-1 reproduction
+# Paper encoder: public MACE-MP-0 (large), frozen.
+# mace_model_path: null uses mace_mp(model="large") -> MACE_MPtrj_2022.9.model.
+# Set it to a local .model path on offline clusters.
+
+seed: 23
+train_data_path: ./dataset/Material_data_postprocess1_out_correct_train.pkl
+val_data_path: ./dataset/Material_data_postprocess1_out_correct_val.pkl
+output_dir: ./checkpoints/matterchat_stage1_mace_step_scheduler
+run_name: mace_omat
+devices: 1
+num_nodes: 1
+batch_size: 128
+grad_accum: 1
+epochs: 25
+lr: 0.0002
+init_lr: 0.0002
+weight_decay: 0.05
+warmup_start_lr: 1.0e-06
+num_query_token: 32
+cross_attention_freq: 2
+checkpoint_every_n_steps: 2000
+drop_last: false
+embed_dim: 256
+max_txt_len: 64
+temperature: 0.07
+min_lr: 1.0e-05
+warmup_steps: 800
+betas:
+- 0.9
+- 0.999
+accelerator: gpu
+precision: 16-mixed
+num_workers: 32
+pin_memory: false
+log_every_n_steps: 10
+find_unused_parameters: true
+resume_ckpt: null
+limit_materials: null
+wandb:
+  enabled: true
+  project: MatterChat-Stage1
+  name: null
+  entity: null
+  group: stage1_reconstruction_trials
+  tags:
+  - stage1
+  - reconstruction
+  - ascend910c
+  offline: false
+  log_model: false
+monitor:
+  status_every_n_steps: 10
+  npu_smi_enabled: true
+  npu_smi_every_n_steps: 50
+  npu_smi_global_zero_only: true
+  npu_smi_timeout: 15
+encoder_type: mace
+encoder_path: ./Model/chgnet_lib/pretrained/mace-omat-0-medium.model

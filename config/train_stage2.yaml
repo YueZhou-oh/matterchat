@@ -1,0 +1,159 @@
+# ============================================================
+# MatterChat Stage-2: train + full initial validation + MFU
+# ============================================================
+
+seed: 23
+
+# ------------------------------------------------------------
+# Data
+# ------------------------------------------------------------
+train_data_path: ./dataset/Material_data_postprocess1_out_correct_train.pkl
+val_data_path: ./dataset/Material_data_postprocess1_out_correct_val.pkl
+
+# Legacy reconstructed artifacts. Keep null when Q/A is generated online.
+question_json: null
+answer_json: null
+task_mapping_pkl: null
+
+# null = all 12 Stage-2 tasks
+# reduced_formula, space_group, crystal_system,
+# is_metal, direct_bandgap, stable, exp_observe,
+# is_magnetic, magnetic_order,
+# bandgap, formation_energy, energy_above_hull
+tasks: null
+
+template_sampling: deterministic
+numeric_precision: 5
+include_units: true
+
+limit_materials: null
+limit_val_materials: null
+
+# ------------------------------------------------------------
+# Model
+# ------------------------------------------------------------
+llm_model_path: ./model_weight/Mistral-7B-Instruct-v0.3
+stage1_ckpt: ./checkpoints/matterchat_stage1/s1_encoderchgnet_temp0p07_emb256_txt64_warm800_minlr1em05_seed23_20260915_182124/last.ckpt
+resume_ckpt: null
+
+num_query_token: 32
+max_txt_len: 512
+max_output_txt_len: 1024
+qformer_text_input: false
+
+# ------------------------------------------------------------
+# Output
+# ------------------------------------------------------------
+output_dir: ./checkpoints/matterchat_stage2
+run_name: chgnet_mistral
+
+# ------------------------------------------------------------
+# Optimization
+# ------------------------------------------------------------
+batch_size: 32
+val_batch_size: 128
+
+grad_accum: 2
+epochs: 20
+
+lr: 2.0e-4
+init_lr: 1.0e-4
+min_lr: 1.0e-5
+warmup_start_lr: 1.0e-6
+warmup_steps: 400
+
+weight_decay: 0.05
+betas: [0.9, 0.999]
+
+# ------------------------------------------------------------
+# Validation
+# ------------------------------------------------------------
+# Full validation is run once at global_step=0 before the first optimizer step.
+initial_validation:
+  enabled: true
+
+# Then run normal validation at the end of every epoch.
+check_val_every_n_epoch: 1
+save_top_k_val: 3
+
+# ------------------------------------------------------------
+# Runtime / Ascend
+# ------------------------------------------------------------
+accelerator: gpu
+
+# Change to the actual number of NPUs used by Stage-2.
+devices: 4
+num_nodes: 1
+precision: 16-mixed
+find_unused_parameters: false
+
+# Structure -> CrystalGraph is executed in DataLoader workers.
+# Start with 8 on this host; tune roughly 4-16 based on CPU/load.
+# Avoid jumping directly to 64 because CrystalGraph IPC can exhaust fd/shm.
+num_workers: 4
+persistent_workers: true
+prefetch_factor: 1
+pin_memory: false
+
+# More robust for batches containing many CPU tensors.
+sharing_strategy: file_system
+
+# Graph conversion failure policy passed to CrystalGraphConverter.
+# error: skip failed material-task examples in collate and report them.
+on_isolated_atoms: error
+
+# Training may keep drop_last=true for stable accumulation semantics.
+drop_last: true
+
+checkpoint_every_n_steps: 300
+log_every_n_steps: 10
+
+# ------------------------------------------------------------
+# W&B + CSV
+# ------------------------------------------------------------
+wandb:
+  enabled: false
+  project: MatterChat-Stage2
+  name: null
+  entity: null
+  group: stage2_reconstruction
+  tags:
+    - MatterChat
+    - stage2
+    - ascend910c
+  offline: false
+  log_model: false
+
+# ------------------------------------------------------------
+# NPU machine metrics
+# ------------------------------------------------------------
+monitor:
+  status_every_n_steps: 10
+
+  # Saves full npu-smi snapshots, including HBM, AICore, power, temperature.
+  npu_smi_enabled: true
+  npu_smi_every_n_steps: 20
+  npu_smi_global_zero_only: true
+  npu_smi_timeout: 15
+
+# ------------------------------------------------------------
+# MFU
+# ------------------------------------------------------------
+mfu:
+  enabled: true
+
+  # REQUIRED when enabled.
+  # Fill with theoretical dense TFLOP/s PER DEVICE for the exact 910C SKU
+  # and the actual arithmetic precision used by this run (FP16/BF16).
+  # Do not guess this value.
+  peak_tflops_per_device: 400
+
+  # Skip compiler/cache warm-up optimizer steps.
+  warmup_steps: 20
+
+  # Measure once every N optimizer steps, not every micro-batch.
+  measure_every_n_steps: 50
+
+llm_type: mistral
+encoder_type: chgnet
+encoder_path: ./Model/chgnet_lib/pretrained/e30f77s348m32.pth.tar

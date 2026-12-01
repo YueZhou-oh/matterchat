@@ -1,0 +1,1066 @@
+{
+  "device": "npu:0",
+  "encoder_path": "./Model/chgnet_lib/pretrained/e30f77s348m32.pth.tar",
+  "data_path": "./dataset/Material_data_postprocess1_out_correct_val.pkl",
+  "batch_size": 16,
+  "requested_num_batches": 4,
+  "actual_num_batches": 4,
+  "rtol": 1e-05,
+  "atol": 1e-06,
+  "embedding_rtol": 1e-05,
+  "embedding_atol": 1e-06,
+  "num_passed": 4,
+  "num_failed": 0,
+  "global_max_embedding_error": 3.2782554626464844e-07,
+  "passed": true,
+  "batches": [
+    {
+      "batch_index": 0,
+      "mp_ids": [
+        "mp-980082",
+        "mp-1233672",
+        "mp-1235333",
+        "mp-1087554",
+        "mp-18819",
+        "mp-1098328",
+        "mp-1226250",
+        "mp-1519858",
+        "mp-1213360",
+        "mp-541482",
+        "mp-29679",
+        "mp-1221210",
+        "mp-867795",
+        "mp-1179443",
+        "mp-20659",
+        "mp-1032962"
+      ],
+      "n_graphs": 16,
+      "n_atoms_total": 306,
+      "embedding_shape": [
+        306,
+        64
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "name": "atomic_numbers",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            306
+          ],
+          "new_shape": [
+            306
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "batched_atom_graph",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            9954,
+            2
+          ],
+          "new_shape": [
+            9954,
+            2
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "batched_bond_graph",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            16338,
+            3
+          ],
+          "new_shape": [
+            16338,
+            3
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "atom_owners",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            306
+          ],
+          "new_shape": [
+            306
+          ],
+          "old_dtype": "torch.int32",
+          "new_dtype": "torch.int32",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "directed2undirected",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            9954
+          ],
+          "new_shape": [
+            9954
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "bond_bases_ag",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            4977,
+            9
+          ],
+          "new_shape": [
+            4977,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "bond_bases_bg",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            4977,
+            9
+          ],
+          "new_shape": [
+            4977,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "angle_bases",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            16338,
+            9
+          ],
+          "new_shape": [
+            16338,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "volumes",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "atom_positions",
+          "passed": true,
+          "mode": "list_allclose",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": null,
+          "new_dtype": null,
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": null,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "strains",
+          "passed": true,
+          "mode": "list",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": null,
+          "new_dtype": null,
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "final_atom_embedding",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            306,
+            64
+          ],
+          "new_shape": [
+            306,
+            64
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        }
+      ],
+      "embedding_max_abs_error": 0.0,
+      "embedding_mean_abs_error": 0.0
+    },
+    {
+      "batch_index": 1,
+      "mp_ids": [
+        "mp-1206924",
+        "mp-1186957",
+        "mp-765485",
+        "mp-1213659",
+        "mp-1213396",
+        "mp-571458",
+        "mp-569567",
+        "mp-1194569",
+        "mp-703836",
+        "mp-510562",
+        "mp-1193404",
+        "mp-1198316",
+        "mp-1235110",
+        "mp-1199752",
+        "mp-1215423",
+        "mp-30565"
+      ],
+      "n_graphs": 16,
+      "n_atoms_total": 769,
+      "embedding_shape": [
+        769,
+        64
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "name": "atomic_numbers",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            769
+          ],
+          "new_shape": [
+            769
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "batched_atom_graph",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            28232,
+            2
+          ],
+          "new_shape": [
+            28232,
+            2
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "batched_bond_graph",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            51484,
+            3
+          ],
+          "new_shape": [
+            51484,
+            3
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "atom_owners",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            769
+          ],
+          "new_shape": [
+            769
+          ],
+          "old_dtype": "torch.int32",
+          "new_dtype": "torch.int32",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "directed2undirected",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            28232
+          ],
+          "new_shape": [
+            28232
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "bond_bases_ag",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            14116,
+            9
+          ],
+          "new_shape": [
+            14116,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "bond_bases_bg",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            14116,
+            9
+          ],
+          "new_shape": [
+            14116,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "angle_bases",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            51484,
+            9
+          ],
+          "new_shape": [
+            51484,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "volumes",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "atom_positions",
+          "passed": true,
+          "mode": "list_allclose",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": null,
+          "new_dtype": null,
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": null,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "strains",
+          "passed": true,
+          "mode": "list",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": null,
+          "new_dtype": null,
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "final_atom_embedding",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            769,
+            64
+          ],
+          "new_shape": [
+            769,
+            64
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 8.940696716308594e-08,
+          "mean_abs_error": 5.389317811466121e-11,
+          "max_rel_error": 1.6994374163914472e-05,
+          "num_different": null,
+          "note": ""
+        }
+      ],
+      "embedding_max_abs_error": 8.940696716308594e-08,
+      "embedding_mean_abs_error": 5.389317811466121e-11
+    },
+    {
+      "batch_index": 2,
+      "mp_ids": [
+        "mp-23090",
+        "mp-1094335",
+        "mp-766401",
+        "mp-1262552",
+        "mp-725961",
+        "mp-570723",
+        "mp-1079146",
+        "mp-709350",
+        "mp-1176659",
+        "mp-1225810",
+        "mp-19438",
+        "mp-1179748",
+        "mp-651706",
+        "mp-780116",
+        "mp-1218500",
+        "mp-2851"
+      ],
+      "n_graphs": 16,
+      "n_atoms_total": 499,
+      "embedding_shape": [
+        499,
+        64
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "name": "atomic_numbers",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            499
+          ],
+          "new_shape": [
+            499
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "batched_atom_graph",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            16080,
+            2
+          ],
+          "new_shape": [
+            16080,
+            2
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "batched_bond_graph",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            20052,
+            3
+          ],
+          "new_shape": [
+            20052,
+            3
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "atom_owners",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            499
+          ],
+          "new_shape": [
+            499
+          ],
+          "old_dtype": "torch.int32",
+          "new_dtype": "torch.int32",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "directed2undirected",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            16080
+          ],
+          "new_shape": [
+            16080
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "bond_bases_ag",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            8040,
+            9
+          ],
+          "new_shape": [
+            8040,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "bond_bases_bg",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            8040,
+            9
+          ],
+          "new_shape": [
+            8040,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "angle_bases",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            20052,
+            9
+          ],
+          "new_shape": [
+            20052,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "volumes",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "atom_positions",
+          "passed": true,
+          "mode": "list_allclose",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": null,
+          "new_dtype": null,
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": null,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "strains",
+          "passed": true,
+          "mode": "list",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": null,
+          "new_dtype": null,
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "final_atom_embedding",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            499,
+            64
+          ],
+          "new_shape": [
+            499,
+            64
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 3.2782554626464844e-07,
+          "mean_abs_error": 1.1025835355837899e-08,
+          "max_rel_error": 0.00029776085284538567,
+          "num_different": null,
+          "note": ""
+        }
+      ],
+      "embedding_max_abs_error": 3.2782554626464844e-07,
+      "embedding_mean_abs_error": 1.1025835355837899e-08
+    },
+    {
+      "batch_index": 3,
+      "mp_ids": [
+        "mp-1218450",
+        "mp-757413",
+        "mp-1046693",
+        "mp-1221414",
+        "mp-972941",
+        "mp-1178074",
+        "mp-1218678",
+        "mp-1202821",
+        "mp-3637",
+        "mp-9747",
+        "mp-1519543",
+        "mp-1025274",
+        "mp-1245308",
+        "mp-1101283",
+        "mp-1178551",
+        "mp-984724"
+      ],
+      "n_graphs": 16,
+      "n_atoms_total": 396,
+      "embedding_shape": [
+        396,
+        64
+      ],
+      "passed": true,
+      "fields": [
+        {
+          "name": "atomic_numbers",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            396
+          ],
+          "new_shape": [
+            396
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "batched_atom_graph",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            16538,
+            2
+          ],
+          "new_shape": [
+            16538,
+            2
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "batched_bond_graph",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            25444,
+            3
+          ],
+          "new_shape": [
+            25444,
+            3
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "atom_owners",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            396
+          ],
+          "new_shape": [
+            396
+          ],
+          "old_dtype": "torch.int32",
+          "new_dtype": "torch.int32",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "directed2undirected",
+          "passed": true,
+          "mode": "exact",
+          "old_shape": [
+            16538
+          ],
+          "new_shape": [
+            16538
+          ],
+          "old_dtype": "torch.int64",
+          "new_dtype": "torch.int64",
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": 0,
+          "note": ""
+        },
+        {
+          "name": "bond_bases_ag",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            8269,
+            9
+          ],
+          "new_shape": [
+            8269,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "bond_bases_bg",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            8269,
+            9
+          ],
+          "new_shape": [
+            8269,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "angle_bases",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            25444,
+            9
+          ],
+          "new_shape": [
+            25444,
+            9
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "volumes",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": 0.0,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "atom_positions",
+          "passed": true,
+          "mode": "list_allclose",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": null,
+          "new_dtype": null,
+          "max_abs_error": 0.0,
+          "mean_abs_error": 0.0,
+          "max_rel_error": null,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "strains",
+          "passed": true,
+          "mode": "list",
+          "old_shape": [
+            16
+          ],
+          "new_shape": [
+            16
+          ],
+          "old_dtype": null,
+          "new_dtype": null,
+          "max_abs_error": null,
+          "mean_abs_error": null,
+          "max_rel_error": null,
+          "num_different": null,
+          "note": ""
+        },
+        {
+          "name": "final_atom_embedding",
+          "passed": true,
+          "mode": "allclose",
+          "old_shape": [
+            396,
+            64
+          ],
+          "new_shape": [
+            396,
+            64
+          ],
+          "old_dtype": "torch.float32",
+          "new_dtype": "torch.float32",
+          "max_abs_error": 2.384185791015625e-07,
+          "mean_abs_error": 6.014093223427608e-09,
+          "max_rel_error": 0.0005456033395603299,
+          "num_different": null,
+          "note": ""
+        }
+      ],
+      "embedding_max_abs_error": 2.384185791015625e-07,
+      "embedding_mean_abs_error": 6.014093223427608e-09
+    }
+  ],
+  "benchmark": {
+    "old_from_graphs_ms": 27.194294800574426,
+    "new_from_graphs_ms": 14.190853149921168,
+    "from_graphs_speedup": 1.9163255734716342,
+    "old_graph_plus_embedding_ms": 40.37363745010225,
+    "new_graph_plus_embedding_ms": 24.305761899449863,
+    "graph_plus_embedding_speedup": 1.6610726961418998
+  }
+}

@@ -1,0 +1,10 @@
+device: "cuda:0"
+data_path: "./dataset/Material_data_postprocess1_out_correct_val.pkl"
+ckpt_path: "./model_weight/model_weights.ckpt"
+
+
+llm_model_path: "./model_weight/Mistral-7B-Instruct-v0.3"
+num_query_token: 32
+max_txt_len: 512
+max_output_txt_len: 1024
+

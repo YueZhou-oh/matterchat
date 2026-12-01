@@ -1,0 +1,9 @@
+# Keep the released conda_env.yaml as the primary environment specification.
+# These are the additional/directly used packages in the reconstructed training path.
+torch
+pytorch-lightning==2.3.3
+transformers==4.42.4
+pymatgen==2024.4.13
+pyyaml
+numpy
+wandb==0.17.4

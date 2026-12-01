@@ -1,0 +1,30 @@
+Model/checkpoint_utils.py
+Model/material_Q_Former_LLM_complete_train.py
+Model/material_Q_former_stage1.py
+README_REIMPLEMENTATION.md
+config/train_stage1.yaml
+config/train_stage2.yaml
+docs/RECONSTRUCTION_DECISIONS.md
+material_dataset/MT_dataset_stage_1.py
+material_dataset/MT_dataset_stage_2.py
+material_dataset/__init__.py
+material_dataset/templates.py
+requirements_reimpl.txt
+tools/build_stage2_legacy_files.py
+tools/inspect_matterchat_pkl.py
+training_code/train_matterchat_stage1.py
+training_code/train_matterchat_stage2_reimpl.py
+util_com/optimizer_custom.py
+util_com/training_monitor.py
+  - per-rank text logs
+  - CSV/W&B NPU memory metrics
+  - runtime environment snapshot
+  - periodic raw npu-smi snapshots
+
+tools/npu_monitor.py
+  - continuous npu-smi info logging by wall-clock interval
+
+scripts/train_stage1.sh
+scripts/train_stage2.sh
+  - tee stdout/stderr to timestamped console logs
+  - start/stop continuous NPU monitor automatically

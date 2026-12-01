@@ -1,0 +1,94 @@
+# ============================================================
+# MatterChat Stage-1 reconstruction trial
+# ============================================================
+
+seed: 23
+
+train_data_path: ./dataset/Material_data_postprocess1_out_correct_train.pkl
+val_data_path: ./dataset/Material_data_postprocess1_out_correct_val.pkl
+output_dir: ./checkpoints/matterchat_stage1
+
+# Optional. If null/omitted, the script auto-generates a name from
+# important uncertain hyperparameters + timestamp.
+run_name: null
+
+# ============================================================
+# Fixed / paper-aligned settings for our current reproduction
+# ============================================================
+
+devices: 1
+num_nodes: 1
+
+# One optimizer step directly processes 160 samples globally:
+# 4 NPUs -> 40 samples/NPU.
+global_batch_size: 160
+grad_accum: 1
+
+epochs: 25
+
+lr: 2.0e-4
+init_lr: 2.0e-4
+weight_decay: 0.05
+warmup_start_lr: 1.0e-6
+
+num_query_token: 32
+cross_attention_freq: 2
+
+checkpoint_every_n_steps: 2000
+
+# Cover the full dataset each epoch.
+drop_last: false
+
+# ============================================================
+# Important uncertain / reconstructed parameters to sweep
+# These are automatically recorded in W&B, CSV hparams,
+# trial_metadata.yaml, and every checkpoint.
+# ============================================================
+
+material_width: 64
+embed_dim: 256
+max_txt_len: 64
+temperature: 0.07
+
+min_lr: 1.0e-5
+warmup_steps: 800
+betas: [0.9, 0.999]
+
+# ============================================================
+# Runtime
+# ============================================================
+
+accelerator: gpu
+precision: 16-mixed
+
+num_workers: 64
+pin_memory: false
+log_every_n_steps: 10
+
+find_unused_parameters: true
+
+resume_ckpt: null
+limit_materials: null
+
+wandb:
+  enabled: true
+  project: MatterChat-Stage1
+  name: null
+  entity: null
+  group: stage1_reconstruction_trials
+  tags:
+    - stage1
+    - reconstruction
+    - ascend910c
+  offline: false
+  log_model: false
+
+monitor:
+  status_every_n_steps: 10
+  npu_smi_enabled: true
+  npu_smi_every_n_steps: 50
+  npu_smi_global_zero_only: true
+  npu_smi_timeout: 15
+
+encoder_type: chgnet
+encoder_path: ./Model/chgnet_lib/pretrained/e30f77s348m32.pth.tar

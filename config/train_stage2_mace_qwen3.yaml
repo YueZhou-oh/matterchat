@@ -1,0 +1,83 @@
+# MatterChat(MACE) Stage-2 reproduction
+# Must load a Stage-1 checkpoint pretrained with the SAME MACE-MP-0 large encoder.
+# mace_model_path: null uses mace_mp(model="large") -> MACE_MPtrj_2022.9.model.
+
+seed: 23
+train_data_path: ./dataset/Material_data_postprocess1_out_correct_train.pkl
+val_data_path: ./dataset/Material_data_postprocess1_out_correct_val.pkl
+question_json: null
+answer_json: null
+task_mapping_pkl: null
+tasks: null
+template_sampling: deterministic
+numeric_precision: 5
+include_units: true
+limit_materials: null
+limit_val_materials: null
+llm_model_path: /workspace/models/Qwen3-8B-base
+stage1_ckpt: ./checkpoints/matterchat_stage1_mace_step_scheduler/s1_encodermace_temp0p07_emb256_txt64_warm800_minlr1em05_seed23_20260915_182052/stage1-epochepoch=24.ckpt
+resume_ckpt: null
+num_query_token: 32
+max_txt_len: 512
+max_output_txt_len: 1024
+qformer_text_input: false
+output_dir: ./checkpoints/matterchat_stage2_mace
+run_name: stage2_mace_qwen3
+batch_size: 16
+val_batch_size: 128
+grad_accum: 32
+epochs: 20
+lr: 0.0002
+init_lr: 0.0005
+min_lr: 1.0e-05
+warmup_start_lr: 1.0e-06
+warmup_steps: 800
+weight_decay: 0.05
+gradient_clip_algorithm: norm
+gradient_clip_val: 1.0
+betas:
+- 0.9
+- 0.999
+initial_validation:
+  enabled: true
+check_val_every_n_epoch: 1
+save_top_k_val: 3
+accelerator: gpu
+devices: 8
+num_nodes: 1
+precision: 16-mixed
+find_unused_parameters: true
+num_workers: 8
+persistent_workers: true
+prefetch_factor: 2
+pin_memory: false
+sharing_strategy: file_system
+drop_last: true
+checkpoint_every_n_steps: 300
+log_every_n_steps: 10
+wandb:
+  enabled: true
+  project: MatterChat-Stage2
+  name: null
+  entity: null
+  group: stage2_reconstruction
+  tags:
+  - step_scheduler
+  - Mace
+  - qwen3
+  offline: false
+  log_model: false
+monitor:
+  status_every_n_steps: 10
+  npu_smi_enabled: true
+  npu_smi_every_n_steps: 20
+  npu_smi_global_zero_only: true
+  npu_smi_timeout: 15
+mfu:
+  enabled: true
+  peak_tflops_per_device: 400
+  warmup_steps: 20
+  measure_every_n_steps: 50
+encoder_type: mace
+llm_type: qwen3
+encoder_path: ./Model/chgnet_lib/pretrained/2024-01-07-mace-128-L2_epoch-199.model
