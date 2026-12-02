@@ -50,3 +50,5 @@ The results will be saved in the `./output_dir/` directory.
 The public archive is missing several Stage-1/Stage-2 training files.  A
 paper/code-grounded reimplementation has been added in this package.  See
 `README_REIMPLEMENTATION.md`.
+
+For CIF-based tool-calling training data, see the [agentic dataset exporter](docs/AGENTIC_DATASET.md).
